@@ -1,0 +1,18 @@
+ 0.212s  探针已启动，窗口已前置；将分阶段发送 F6 测试按键（按下 70 ms 后松开）。
+ 0.214s  Raw Input 已注册（RIDEV_INPUTSINK，键盘 + 鼠标）。
+ 0.935s  INJECT  F6 down via SendInputBackend
+ 0.939s  RAW   DOWN F6  vk=0x75 flags=0x00  ← while injecting
+ 1.018s  INJECT  F6 up via SendInputBackend
+ 1.020s  RAW   UP   F6  vk=0x75 flags=0x01
+ 1.673s  RAW 阶段：F6 Down=是，Up=是，原始键盘事件 2 个。
+ 1.819s  DirectInput 8 键盘设备已创建，尝试 Acquire…
+ 1.828s  DirectInput 8 Acquire 成功（后台 + 非独占）。
+ 2.557s  INJECT  F6 down via SendInputBackend
+ 2.562s  DINPUT DOWN F6  ← while injecting
+ 2.635s  INJECT  F6 up via SendInputBackend
+ 2.640s  DINPUT UP   F6
+ 3.302s  DINPUT 阶段：F6 Down=是，Up=是，状态边沿 2 个。
+ 3.304s  
+ 3.305s  ===== 探针结果 =====
+ 3.305s  Raw Input 捕获 F6 Down/Up：是 / 是（共 2 个原始键盘事件）
+ 3.306s  DirectInput 8 捕获 F6 Down/Up：是 / 是（共 2 个状态边沿）

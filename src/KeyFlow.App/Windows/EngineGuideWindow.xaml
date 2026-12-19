@@ -1,0 +1,105 @@
+<Window x:Class="KeyFlow.App.Windows.EngineGuideWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="输入引擎配置"
+        Width="760" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="{StaticResource UiFont}" UseLayoutRounding="True"
+        KeyDown="Window_KeyDown">
+    <Border Margin="20" CornerRadius="16" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderDark}"
+            BorderThickness="1" Padding="26,22,24,20">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="30" ShadowDepth="7" Opacity="0.5" Color="#000000" />
+        </Border.Effect>
+        <StackPanel>
+            <Grid MouseLeftButtonDown="TitleArea_MouseLeftButtonDown">
+                <StackPanel Margin="0,0,36,0">
+                    <TextBlock Text="让游戏真正接收到按键" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                    <TextBlock Text="输入引擎配置 · 标准 SendInput 与 Interception 驱动级通道" Style="{StaticResource HintText}" Margin="0,5,0,0" />
+                </StackPanel>
+                <Button Style="{StaticResource IconButton}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Width="30" Height="30" Click="CloseButton_Click" ToolTip="关闭">
+                    <Path Data="M 0 0 L 10 10 M 10 0 L 0 10" Stroke="{StaticResource TextSecondary}" StrokeThickness="1.4"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                </Button>
+            </Grid>
+
+            <Border Style="{StaticResource PanelCard}" Padding="16,13" Margin="0,18,0,0">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="当前引擎" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="CurrentEngineText" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimary}" Margin="9,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Ellipse x:Name="StatusDot" Width="7" Height="7" VerticalAlignment="Center" Margin="0,0,7,0" />
+                            <TextBlock x:Name="StatusText" FontSize="12" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="StatusDetailText" Style="{StaticResource HintText}" Margin="0,8,0,0" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Ellipse x:Name="AdminDot" Width="6" Height="6" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBlock x:Name="AdminText" FontSize="11.5" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="为什么有些游戏收不到按键？" Style="{StaticResource SectionLabel}" Margin="0,18,0,7" />
+            <TextBlock Style="{StaticResource HintText}" FontSize="12.5" LineHeight="21">
+                参考软件使用的旧式 keybd_event / mouse_event 属于用户层合成输入。很多游戏改为直接读取 Raw Input 或 DirectInput 设备状态，或者以管理员身份运行而让普通程序的输入被 Windows 拦截，因此会出现「鼠标能点、键盘没反应」。<LineBreak />
+                <Run FontWeight="SemiBold" Foreground="#A8B5CB">标准通道</Run> 改用 SendInput 硬件扫描码，兼容面比旧 API 更广；<Run FontWeight="SemiBold" Foreground="#A8B5CB">增强通道</Run> 则通过内核过滤驱动 Interception，把按键送入真实键盘设备栈，专门应对仍然忽略标准输入的 DirectInput / Raw Input 游戏。
+            </TextBlock>
+
+            <Border Style="{StaticResource PanelCard}" Padding="16,13" Margin="0,15,0,0">
+                <StackPanel>
+                    <Grid>
+                        <TextBlock Text="启用 Interception 增强通道" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                        <Border HorizontalAlignment="Right" CornerRadius="6" Background="#1C2A42" Padding="7,3">
+                            <TextBlock Text="可选 · 需管理员 + 重启" FontSize="10" Foreground="#9EB7DE" />
+                        </Border>
+                    </Grid>
+                    <TextBlock Style="{StaticResource HintText}" FontSize="12" LineHeight="20" Margin="0,9,0,0">
+                        <Run FontWeight="SemiBold" Foreground="#9FB5D7">①</Run> 以管理员身份运行随附的官方安装程序（安装 Interception 内核过滤驱动）。<LineBreak />
+                        <Run FontWeight="SemiBold" Foreground="#9FB5D7">②</Run> 重启 Windows，让驱动生效。<LineBreak />
+                        <Run FontWeight="SemiBold" Foreground="#9FB5D7">③</Run> 回到 KeyFlow，把左侧「输入引擎」切换到「增强 · Interception 驱动」，再点「重新检测」。<LineBreak />
+                        <Run FontWeight="SemiBold" Foreground="#9FB5D7">④</Run> 先在记事本等安全窗口验证，再进入游戏；如需卸载，请以管理员运行安装程序并加参数 /uninstall，然后重启。
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button x:Name="InstallButton" Style="{StaticResource PrimaryButton}" Content="以管理员身份运行安装程序"
+                                Click="InstallButton_Click" Padding="15,9" FontSize="12" />
+                        <Button Style="{StaticResource SecondaryButton}" Content="复制安装命令" Click="CopyInstallButton_Click"
+                                Padding="14,9" FontSize="12" Margin="9,0,0,0" />
+                        <Button Style="{StaticResource GhostButton}" Content="复制卸载命令" Click="CopyUninstallButton_Click"
+                                Padding="12,9" FontSize="12" Margin="5,0,0,0" />
+                    </StackPanel>
+                    <TextBlock x:Name="FeedbackText" Style="{StaticResource HintText}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="#241E16" BorderBrush="#4B3A23" BorderThickness="1" CornerRadius="10" Padding="13,10" Margin="0,14,0,0">
+                <TextBlock Style="{StaticResource HintText}" Foreground="#D8B783" FontSize="11.5" LineHeight="19">
+                    请注意：驱动级输入用于兼容正常的自动化与单机游戏操作，不是绕过反作弊的手段。部分带内核反作弊的在线游戏可能限制第三方驱动，请遵守游戏规则并自行评估账号风险。安装或启用失败时，请保留安装程序错误信息；本版不会修改系统安全设置来强行加载驱动。
+                </TextBlock>
+            </Border>
+
+            <TextBlock x:Name="BundleText" Style="{StaticResource HintText}" Margin="0,12,0,0">
+                <Run Text="随软件附带：Interception v1.0.1（x64）、官方安装程序与 LGPL 3.0 许可文本。项目主页：" />
+                <Hyperlink NavigateUri="https://github.com/oblitum/Interception" RequestNavigate="Hyperlink_RequestNavigate"
+                           Foreground="#81A9FF" TextDecorations="None">github.com/oblitum/Interception</Hyperlink>
+            </TextBlock>
+
+            <Grid Margin="0,18,0,0">
+                <Button x:Name="RestartAdminButton" Style="{StaticResource GhostButton}" Content="以管理员身份重启 KeyFlow"
+                        HorizontalAlignment="Left" Click="RestartAdminButton_Click" Padding="8,8" FontSize="12" Foreground="#9DBBFF" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource SecondaryButton}" Content="重新检测" Click="RecheckButton_Click"
+                            Padding="18,8" FontSize="12" Margin="0,0,9,0" />
+                    <Button Style="{StaticResource PrimaryButton}" Content="关闭" Click="CloseButton_Click"
+                            Padding="22,8" FontSize="12" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

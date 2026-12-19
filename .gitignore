@@ -1,0 +1,13 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# Published / temporary artifacts
+dist/
+artifacts/
+tests/.tmp/
+
+# Local IDE files
+.vs/
+*.user
+*.suo

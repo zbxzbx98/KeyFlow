@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <Authors>zbxzbx98</Authors>
+    <Company>zbxzbx98</Company>
+    <Copyright>Copyright © 2026 zbxzbx98</Copyright>
+    <Product>KeyFlow 键流自动按键</Product>
+    <Version>0.2.0</Version>
+    <FileVersion>0.2.0.0</FileVersion>
+    <AssemblyVersion>0.2.0.0</AssemblyVersion>
+  </PropertyGroup>
+</Project>

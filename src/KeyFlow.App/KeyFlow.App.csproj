@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>KeyFlow</AssemblyName>
+    <RootNamespace>KeyFlow.App</RootNamespace>
+    <ApplicationIcon>Assets\KeyFlow.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>KeyFlow 键流自动按键</AssemblyTitle>
+    <Description>结构化自动按键与连点工具，支持标准 SendInput 与可选 Interception 驱动级输入。</Description>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KeyFlow.Core\KeyFlow.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\KeyFlow.ico" />
+    <None Include="..\..\vendor\interception\extracted\Interception\library\x64\interception.dll"
+          Link="interception.dll"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+    <None Include="..\..\vendor\interception\extracted\Interception\command line installer\install-interception.exe"
+          Link="Driver\install-interception.exe"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+    <None Include="..\..\vendor\interception\extracted\Interception\licenses\non-commercial-usage\LGPL 3.0.txt"
+          Link="Driver\LGPL-3.0.txt"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
